@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anchored Dwellings — Furniture</title>
+<meta name="description" content="Anchored Dwellings — curated furniture by Linda Adams, furniture specialist.">
+<meta property="og:title" content="Anchored Dwellings">
+<meta property="og:description" content="A clickable layout preview. Tap around — photos and text are placeholders.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F2EC;
+    --bg-2: #EDE6DC;
+    --ink: #2B2926;
+    --muted: #7A7169;
+    --line: #D9D0C4;
+    --accent: #8C7B6B;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --pad: clamp(18px, 5vw, 64px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  .proto-bar { background: var(--ink); color: #EDE6DC; font-size: 12px; letter-spacing: .04em; text-align: center; padding: 8px var(--pad); padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+
+  header.site { position: sticky; top: 0; z-index: 20; background: rgba(246,242,236,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--pad); max-width: 1400px; margin: 0 auto; }
+  .brand { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+  .brand small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-top: 6px; font-weight: 400; }
+  .links { display: flex; gap: 32px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  .links a { padding: 4px 0; border-bottom: 1px solid transparent; }
+  .links a.active, .links a:hover { border-color: var(--ink); }
+  .menu-btn { display: none; background: none; border: 0; font: inherit; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); padding: 8px 0; cursor: pointer; }
+  @media (max-width: 760px) {
+    .menu-btn { display: block; }
+    .links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); flex-direction: column; gap: 0; border-bottom: 1px solid var(--line); }
+    .links.open { display: flex; }
+    .links a { padding: 16px var(--pad); border-bottom: 1px solid var(--line); }
+    .links a.active { border-color: var(--line); color: var(--accent); }
+  }
+
+  main { max-width: 1400px; margin: 0 auto; }
+  section { padding: clamp(48px, 9vw, 112px) var(--pad); }
+  .eyebrow { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; font-weight: 400; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; line-height: 1.1; }
+  h1 { font-size: clamp(40px, 7vw, 84px); }
+  h2 { font-size: clamp(32px, 4.5vw, 52px); }
+  h3 { font-size: 24px; }
+  p.lead { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 28px); line-height: 1.45; max-width: 36ch; }
+  .btn { display: inline-block; border: 1px solid var(--ink); padding: 14px 28px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; background: transparent; color: var(--ink); cursor: pointer; font-family: var(--sans); transition: background .2s, color .2s; }
+  .btn:hover, .btn.solid { background: var(--ink); color: var(--bg); }
+  .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
+  .textlink { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+
+  /* photo placeholders */
+  .ph { position: relative; overflow: hidden; background: var(--tone, #E4DACB); }
+  .ph svg.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph .tag { position: absolute; left: 12px; bottom: 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(43,41,38,.5); }
+
+  /* hero */
+  .hero { position: relative; padding: 0; }
+  .hero .ph { aspect-ratio: 16/8; min-height: 420px; max-height: 78vh; width: 100%; }
+  .hero .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .hero .slide.on { opacity: 1; }
+  .hero .overlay { position: absolute; inset: auto 0 0 0; padding: var(--pad); padding-top: 14%; background: linear-gradient(rgba(43,41,38,0), rgba(43,41,38,.5) 60%); color: #FBF8F3; }
+  .hero .overlay h1 { max-width: 14ch; }
+  .dots { display: flex; gap: 8px; margin-top: 20px; }
+  .dots button { width: 28px; height: 2px; border: 0; background: rgba(251,248,243,.45); padding: 0; cursor: pointer; }
+  .dots button.on { background: #FBF8F3; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 32px); }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .grid { gap: 20px 12px; } .card h3 { font-size: 18px; } .card .cat { display: none; } }
+  .card { cursor: pointer; }
+  .card .ph { aspect-ratio: 4/5; transition: transform .6s ease; }
+  .card:hover .ph { transform: scale(1.015); }
+  .card .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 14px; }
+  .card h3 { font-size: 22px; }
+  .card .cat { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .badge { position: absolute; top: 12px; left: 12px; background: var(--bg); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; padding: 6px 10px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 36px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  .filters button { background: none; border: 0; border-bottom: 1px solid transparent; padding: 4px 0; font: inherit; color: var(--muted); cursor: pointer; letter-spacing: inherit; }
+  .filters button.on { color: var(--ink); border-color: var(--ink); }
+
+  .band { background: var(--bg-2); }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } }
+  .quotes blockquote { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.5; }
+  .quotes cite { display: block; margin-top: 16px; font-family: var(--sans); font-style: normal; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+
+  /* detail */
+  .detail { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+  @media (max-width: 860px) { .detail { grid-template-columns: 1fr; } }
+  .gallery .main { aspect-ratio: 4/5; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+  .thumbs .ph { aspect-ratio: 1; cursor: pointer; opacity: .6; }
+  .thumbs .ph.on { opacity: 1; outline: 1px solid var(--ink); outline-offset: 2px; }
+  .specs { border-top: 1px solid var(--line); margin: 32px 0; }
+  .specs div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .specs dt { color: var(--muted); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  .specs dd { margin: 0; text-align: right; }
+  .back { display: inline-block; margin-bottom: 32px; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .sticky { position: sticky; top: 110px; }
+  @media (max-width: 860px) { .sticky { position: static; } }
+
+  /* form */
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  form .full { grid-column: 1 / -1; }
+  @media (max-width: 560px) { form { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 10px 0; border-radius: 0; -webkit-appearance: none; appearance: none; }
+  textarea { min-height: 120px; resize: vertical; border: 1px solid var(--ink); padding: 12px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  .thanks { padding: 40px; border: 1px solid var(--line); text-align: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 48px var(--pad) calc(48px + env(safe-area-inset-bottom, 0px)); }
+  .foot { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .foot .brand { color: var(--ink); }
+
+  .page { animation: fade .5s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .page, .hero .slide, .card .ph { animation: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">Website prototype — photos &amp; text are placeholders. Tap around!</div>
+
+<header class="site">
+  <nav class="nav">
+    <a href="#/" class="brand">Anchored Dwellings<small>Furniture by Linda Adams</small></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
+    <div class="links" id="links">
+      <a href="#/collection" data-nav="collection">Collection</a>
+      <a href="#/work" data-nav="work">Selected Work</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="brand">Anchored Dwellings</div>
+      <div style="margin-top:10px">Linda Adams, Furniture Specialist · By appointment</div>
+    </div>
+    <div>
+      hello@anchoreddwellings.com (placeholder)<br>
+      Instagram: @anchoreddwellings (placeholder)
+    </div>
+    <div>
+      <a href="#/collection">Collection</a> · <a href="#/work">Selected Work</a> · <a href="#/about">About</a> · <a href="#/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- placeholder art ----------
+const TONES = ["#E4DACB", "#DCD3C6", "#E8E0D4", "#D8CDBE", "#E1D6C4", "#D3C8BA"];
+const S = 'fill="none" stroke="rgba(43,41,38,.38)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"';
+const ART = {
+  sideboard: `<g ${S}><rect x="90" y="150" width="220" height="80"/><line x1="163" y1="150" x2="163" y2="230"/><line x1="237" y1="150" x2="237" y2="230"/><line x1="100" y1="230" x2="104" y2="262"/><line x1="300" y1="230" x2="296" y2="262"/><circle cx="155" cy="190" r="2"/><circle cx="245" cy="190" r="2"/><path d="M140 150 v-32 a14 14 0 0 1 28 0 v32"/><circle cx="265" cy="128" r="20"/></g>`,
+  chair: `<g ${S}><path d="M140 250 L150 180 L250 180 L260 250"/><path d="M148 180 C140 120 150 95 200 95 C250 95 260 120 252 180"/><path d="M130 180 h140 v-18 c0-12-8-18-20-18 h-100 c-12 0-20 6-20 18z"/></g>`,
+  table: `<g ${S}><ellipse cx="200" cy="150" rx="130" ry="26"/><path d="M200 176 v70"/><path d="M160 262 q40 -20 80 0"/><path d="M175 128 v-30 M165 98 h20 M225 138 c0-18 16-18 16 0"/></g>`,
+  lamp: `<g ${S}><path d="M160 90 L240 90 L262 150 L138 150 Z"/><line x1="200" y1="150" x2="200" y2="250"/><ellipse cx="200" cy="256" rx="36" ry="7"/></g>`,
+  sofa: `<g ${S}><path d="M80 210 v-50 a14 14 0 0 1 28 0 v28 h184 v-28 a14 14 0 0 1 28 0 v50 z"/><path d="M108 188 v-44 c0-10 6-16 16-16 h152 c10 0 16 6 16 16 v44"/><line x1="200" y1="128" x2="200" y2="188"/><line x1="96" y1="210" x2="96" y2="232"/><line x1="304" y1="210" x2="304" y2="232"/></g>`,
+  bed: `<g ${S}><path d="M90 230 v-110 h220 v110"/><path d="M90 190 h220"/><rect x="118" y="150" width="70" height="26" rx="10"/><rect x="212" y="150" width="70" height="26" rx="10"/><path d="M90 230 h220"/></g>`,
+  room: `<g ${S}><line x1="0" y1="200" x2="400" y2="200"/><rect x="250" y="40" width="90" height="120"/><line x1="295" y1="40" x2="295" y2="160"/><path d="M60 200 v-34 a10 10 0 0 1 20 0 v18 h110 v-18 a10 10 0 0 1 20 0 v34"/><path d="M80 184 v-26 c0-6 4-10 10-10 h90 c6 0 10 4 10 10 v26"/><path d="M230 200 v-40 M218 160 h24 l-6 -24 h-12 z"/><ellipse cx="150" cy="232" rx="60" ry="10"/></g>`
+};
+function ph(kind, tone, label, cls = "", style = "") {
+  return `<div class="ph ${cls}" style="--tone:${tone};${style}"><svg class="art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">${ART[kind] || ART.room}</svg>${label ? `<span class="tag">${label}</span>` : ""}</div>`;
+}
+
+// ---------- sample content (what Linda would edit in Webflow) ----------
+const PIECES = [
+  { id: "walnut-sideboard", name: "Walnut Sideboard", cat: "Storage", kind: "sideboard", materials: "Solid American walnut, brass pulls", dims: '72" W × 18" D × 32" H', origin: "Custom, made to order", status: "Available" },
+  { id: "linen-lounge-chair", name: "Linen Lounge Chair", cat: "Seating", kind: "chair", materials: "Belgian linen, white oak frame", dims: '30" W × 32" D × 31" H', origin: "Vintage, restored", status: "Available" },
+  { id: "pedestal-dining-table", name: "Pedestal Dining Table", cat: "Tables", kind: "table", materials: "Travertine top, oak base", dims: '54" diameter × 30" H', origin: "Italian, c. 1970", status: "Sold" },
+  { id: "pleated-floor-lamp", name: "Pleated Floor Lamp", cat: "Lighting", kind: "lamp", materials: "Linen shade, aged brass", dims: '18" W × 62" H', origin: "Contemporary", status: "Available" },
+  { id: "boucle-sofa", name: "Bouclé Sofa", cat: "Seating", kind: "sofa", materials: "Wool bouclé, kiln-dried hardwood", dims: '88" W × 38" D × 29" H', origin: "Custom, made to order", status: "Available" },
+  { id: "cane-headboard-bed", name: "Cane Headboard Bed", cat: "Bedroom", kind: "bed", materials: "Rattan cane, ebonized ash", dims: "Queen & King", origin: "Custom, made to order", status: "On hold" },
+  { id: "oak-console", name: "Oak Console", cat: "Storage", kind: "sideboard", materials: "Cerused white oak", dims: '60" W × 16" D × 30" H', origin: "French, c. 1950", status: "Available" },
+  { id: "swivel-club-chair", name: "Swivel Club Chair", cat: "Seating", kind: "chair", materials: "Mohair velvet", dims: '32" W × 30" D × 28" H', origin: "Contemporary", status: "Available" },
+  { id: "marble-side-table", name: "Marble Side Table", cat: "Tables", kind: "table", materials: "Calacatta marble", dims: '20" diameter × 22" H', origin: "Contemporary", status: "Available" },
+].map((p, i) => ({ ...p, tone: TONES[i % TONES.length] }));
+
+const PROJECTS = [
+  { name: "Lakeside Living Room", place: "Placeholder location", tone: TONES[1] },
+  { name: "Harbor House Dining", place: "Placeholder location", tone: TONES[3] },
+  { name: "Garden Street Bedroom", place: "Placeholder location", tone: TONES[5] },
+];
+
+const QUOTES = [
+  ["Linda found the exact piece our room was missing — we get compliments on it every time someone visits.", "Client name"],
+  ["Her eye for quality and proportion is unmatched. Every recommendation was spot on.", "Client name"],
+  ["Warm, knowledgeable, and so easy to work with from first call to delivery.", "Client name"],
+];
+
+// ---------- views ----------
+const card = p => `
+  <a class="card" href="#/piece/${p.id}">
+    <div style="position:relative">${ph(p.kind, p.tone, "Photo here")}${p.status !== "Available" ? `<span class="badge">${p.status}</span>` : ""}</div>
+    <div class="meta"><h3>${p.name}</h3><span class="cat">${p.cat}</span></div>
+  </a>`;
+
+const views = {
+  home() {
+    const slides = ["room", "sofa", "sideboard"];
+    return `
+    <div class="hero">
+      <div class="ph" style="--tone:${TONES[0]}">
+        ${slides.map((k, i) => `<div class="slide ${i === 0 ? "on" : ""}">${ph(k, TONES[[0, 2, 4][i]], "", "", "position:absolute;inset:0")}</div>`).join("")}
+      </div>
+      <div class="overlay">
+        <p class="eyebrow" style="color:rgba(251,248,243,.8)">Anchored Dwellings · Furniture by Linda Adams</p>
+        <h1>Pieces chosen to be lived with.</h1>
+        <div class="dots">${slides.map((_, i) => `<button aria-label="Slide ${i + 1}" data-dot="${i}" class="${i === 0 ? "on" : ""}"></button>`).join("")}</div>
+      </div>
+    </div>
+
+    <section class="split">
+      <div>
+        <p class="eyebrow">The approach</p>
+        <p class="lead">A curated collection of vintage, custom, and contemporary furniture — each piece selected for craftsmanship, comfort, and character.</p>
+      </div>
+      <div>
+        <p>Placeholder paragraph: a few sentences in Linda's voice about how she sources pieces, who she works with, and what makes her eye distinct. This is where visitors get a feel for her before they reach out.</p>
+        <p style="margin-top:28px"><a class="textlink" href="#/about">About Linda</a></p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="sec-head">
+        <div><p class="eyebrow">The collection</p><h2>Featured pieces</h2></div>
+        <a class="textlink" href="#/collection">View all</a>
+      </div>
+      <div class="grid">${PIECES.filter(p => p.status === "Available").slice(0, 3).map(card).join("")}</div>
+    </section>
+
+    <section class="band">
+      <p class="eyebrow">Kind words</p>
+      <div class="quotes">${QUOTES.map(([q, c]) => `<blockquote>“${q}”<cite>— ${c}</cite></blockquote>`).join("")}</div>
+    </section>
+
+    <section class="split">
+      <div><h2>Looking for something specific?</h2></div>
+      <div>
+        <p>Whether it's a piece from the collection or something you're still searching for, Linda would love to hear from you.</p>
+        <p style="margin-top:28px"><a class="btn solid" href="#/contact">Get in touch</a></p>
+      </div>
+    </section>`;
+  },
+
+  collection(filter = "All") {
+    const cats = ["All", ...new Set(PIECES.map(p => p.cat))];
+    const list = filter === "All" ? PIECES : PIECES.filter(p => p.cat === filter);
+    return `
+    <section>
+      <p class="eyebrow">The collection</p>
+      <h1 style="margin-bottom:40px">Furniture</h1>
+      <div class="filters">${cats.map(c => `<button data-filter="${c}" class="${c === filter ? "on" : ""}">${c}</button>`).join("")}</div>
+      <div class="grid">${list.map(card).join("")}</div>
+    </section>`;
+  },
+
+  piece(id) {
+    const p = PIECES.find(x => x.id === id);
+    if (!p) return views.collection();
+    const kinds = [p.kind, "room", p.kind, "room"];
+    return `
+    <section>
+      <a class="back" href="#/collection">← Back to collection</a>
+      <div class="detail">
+        <div class="gallery">
+          <div id="mainPh">${ph(p.kind, p.tone, "Main photo", "main")}</div>
+          <div class="thumbs">${kinds.map((k, i) => `<div data-thumb="${i}" data-kind="${k}" data-tone="${TONES[(PIECES.indexOf(p) + i) % 6]}">${ph(k, TONES[(PIECES.indexOf(p) + i) % 6], "", i === 0 ? "on" : "")}</div>`).join("")}</div>
+        </div>
+        <div class="sticky">
+          <p class="eyebrow">${p.cat} · ${p.status}</p>
+          <h1 style="font-size:clamp(36px,5vw,56px)">${p.name}</h1>
+          <p style="margin-top:20px">Placeholder description: a short, warm paragraph about this piece — where it came from, what makes it special, and the kind of room it suits.</p>
+          <dl class="specs">
+            <div><dt>Materials</dt><dd>${p.materials}</dd></div>
+            <div><dt>Dimensions</dt><dd>${p.dims}</dd></div>
+            <div><dt>Origin</dt><dd>${p.origin}</dd></div>
+            <div><dt>Price</dt><dd>On request</dd></div>
+          </dl>
+          ${p.status === "Sold"
+            ? `<p style="color:var(--muted)">This piece has found a home. Ask about similar pieces.</p><p style="margin-top:20px"><a class="btn" href="#/contact?piece=${p.id}">Ask about similar</a></p>`
+            : `<a class="btn solid" href="#/contact?piece=${p.id}">Inquire about this piece</a>`}
+        </div>
+      </div>
+    </section>
+    <section style="padding-top:0">
+      <div class="sec-head"><h2>You may also like</h2></div>
+      <div class="grid">${PIECES.filter(x => x.id !== p.id && x.status === "Available").slice(0, 3).map(card).join("")}</div>
+    </section>`;
+  },
+
+  work() {
+    return `
+    <section>
+      <p class="eyebrow">Selected work</p>
+      <h1 style="margin-bottom:16px">In the home</h1>
+      <p style="max-width:52ch;margin-bottom:48px">Rooms where Linda's pieces live. Each project would open to a photo gallery with the pieces used.</p>
+      <div class="grid">${PROJECTS.map(pr => `
+        <div class="card">${ph("room", pr.tone, "Project photo")}<div class="meta"><h3>${pr.name}</h3><span class="cat">${pr.place}</span></div></div>`).join("")}
+      </div>
+    </section>`;
+  },
+
+  about() {
+    return `
+    <section class="split">
+      ${ph("room", TONES[3], "Portrait of Linda", "", "aspect-ratio:4/5")}
+      <div>
+        <p class="eyebrow">About</p>
+        <h1 style="margin-bottom:28px">Linda Adams</h1>
+        <p class="lead" style="margin-bottom:24px">Founder of Anchored Dwellings. Furniture specialist with an eye for pieces that last.</p>
+        <p>Placeholder bio: Linda's background in interior design, how long she's been sourcing furniture, the makers and markets she works with, and what she loves about helping clients find the right piece.</p>
+        <p>Second paragraph: her process — from first conversation to sourcing, delivery, and placement.</p>
+        <p style="margin-top:32px"><a class="btn solid" href="#/contact">Work with Linda</a></p>
+      </div>
+    </section>`;
+  },
+
+  contact(pieceId) {
+    return `
+    <section class="split" style="align-items:start">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h1 style="margin-bottom:28px">Let's talk.</h1>
+        <p style="max-width:40ch">Inquire about a piece, request a trade price, or tell Linda what you're searching for. She'll be in touch within two business days.</p>
+        <p style="margin-top:32px">hello@anchoreddwellings.com<br>(555) 555-0100<br>Instagram @anchoreddwellings</p>
+        <p style="color:var(--muted);font-size:13px">(All placeholders)</p>
+      </div>
+      <div id="formWrap">
+        <form id="inq">
+          <div><label for="f-name">Name</label><input id="f-name" required></div>
+          <div><label for="f-email">Email</label><input id="f-email" type="email" required></div>
+          <div><label for="f-phone">Phone</label><input id="f-phone" type="tel"></div>
+          <div><label for="f-piece">Piece of interest</label>
+            <select id="f-piece"><option value="">General inquiry</option>${PIECES.map(p => `<option value="${p.id}" ${p.id === pieceId ? "selected" : ""}>${p.name}</option>`).join("")}</select></div>
+          <div class="full"><label for="f-msg">Message</label><textarea id="f-msg" placeholder="Tell Linda a little about your space…"></textarea></div>
+          <div class="full"><button class="btn solid" type="submit">Send inquiry</button></div>
+        </form>
+        <div class="thanks" id="thanks" hidden>
+          <h2 style="font-size:32px;margin-bottom:12px">Thank you.</h2>
+          <p>On the real site, this would email Linda. (Prototype — nothing was sent.)</p>
+        </div>
+      </div>
+    </section>`;
+  },
+};
+
+// ---------- router ----------
+const app = document.getElementById("app");
+let heroTimer;
+function render() {
+  const [path, query] = (location.hash.slice(2) || "").split("?");
+  const [route, arg] = path.split("/");
+  const params = new URLSearchParams(query || "");
+  clearInterval(heroTimer);
+
+  let html;
+  if (route === "piece") html = views.piece(decodeURIComponent(arg || ""));
+  else if (route === "contact") html = views.contact(params.get("piece"));
+  else if (views[route]) html = views[route]();
+  else html = views.home();
+
+  app.innerHTML = `<div class="page">${html}</div>`;
+  window.scrollTo(0, 0);
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === route || (route === "piece" && a.dataset.nav === "collection")));
+  document.getElementById("links").classList.remove("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded", "false");
+  wire(route);
+}
+
+function wire(route) {
+  if (!route) {
+    const slides = [...app.querySelectorAll(".hero .slide")], dots = [...app.querySelectorAll("[data-dot]")];
+    let i = 0;
+    const go = n => { i = n; slides.forEach((s, k) => s.classList.toggle("on", k === i)); dots.forEach((d, k) => d.classList.toggle("on", k === i)); };
+    dots.forEach(d => d.onclick = () => go(+d.dataset.dot));
+    heroTimer = setInterval(() => go((i + 1) % slides.length), 4500);
+  }
+  app.querySelectorAll("[data-filter]").forEach(b => b.onclick = () => {
+    app.innerHTML = `<div class="page">${views.collection(b.dataset.filter)}</div>`;
+    wire("collection");
+  });
+  app.querySelectorAll("[data-thumb]").forEach(t => t.onclick = () => {
+    app.querySelectorAll(".thumbs .ph").forEach(x => x.classList.remove("on"));
+    t.querySelector(".ph").classList.add("on");
+    const main = document.getElementById("mainPh");
+    main.innerHTML = ph(t.dataset.kind, t.dataset.tone, "Photo " + (+t.dataset.thumb + 1), "main");
+  });
+  const form = document.getElementById("inq");
+  if (form) form.onsubmit = e => { e.preventDefault(); form.hidden = true; document.getElementById("thanks").hidden = false; };
+}
+
+document.getElementById("menuBtn").onclick = e => {
+  const l = document.getElementById("links");
+  const open = l.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", open);
+};
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
