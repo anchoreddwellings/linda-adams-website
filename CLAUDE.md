@@ -1,6 +1,6 @@
-# Linda Adams — Furniture Website
+# Anchored Dwellings — Furniture Website
 
-Portfolio site for Linda Adams, furniture specialist. Visitors browse pieces and send inquiries; there is no online checkout.
+Portfolio site for Anchored Dwellings, the furniture business of Linda Adams (furniture specialist). Visitors browse pieces and send inquiries; there is no online checkout.
 
 The person asking for changes is likely Linda, who is not technical. Keep explanations plain, confirm what changed, and avoid touching layout or styling unless she asks for it.
 
