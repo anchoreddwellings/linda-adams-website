@@ -35,6 +35,10 @@
   header.site { position: sticky; top: 0; z-index: 20; background: rgba(246,242,236,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px var(--pad); max-width: 1400px; margin: 0 auto; }
   .brand { font-family: var(--serif); font-size: 26px; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+  .brand-logo { display: flex; align-items: center; gap: 14px; }
+  .brand-logo img { height: 56px; width: auto; display: block; }
+  @media (max-width: 600px) { .brand-logo { gap: 10px; font-size: 21px; } .brand-logo img { height: 44px; } }
+  .motto { max-width: 1400px; margin: 40px auto 0; text-align: center; font-family: "EB Garamond", Garamond, Georgia, serif; font-style: italic; font-size: clamp(18px, 2.4vw, 24px); color: #A9927C; }
   .brand small { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-top: 6px; font-weight: 400; }
   .links { display: flex; gap: 32px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
   .links a { padding: 4px 0; border-bottom: 1px solid transparent; }
@@ -144,7 +148,7 @@
 
 <header class="site">
   <nav class="nav">
-    <a href="#/" class="brand">Anchored Dwellings<small>Furniture by Linda Adams</small></a>
+    <a href="#/" class="brand brand-logo"><img src="/assets/anchored-dwellings-logo.png" alt="Anchored Dwellings" width="646" height="622"><span>Linda Gailius Adams</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false">Menu</button>
     <div class="links" id="links">
       <a href="#/collection" data-nav="collection">Collection</a>
@@ -171,6 +175,7 @@
       <a href="#/collection">Collection</a> · <a href="#/work">Selected Work</a> · <a href="#/about">About</a> · <a href="#/contact">Contact</a>
     </div>
   </div>
+  <p class="motto">Saving your time, grounding your budget, elevating your space</p>
 </footer>
 
 <script>
