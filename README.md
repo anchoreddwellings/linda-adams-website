@@ -80,7 +80,7 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 |---|---|
 | The preview looks wrong | Tell Claude what's off, or say *"Cancel that change."* Nothing went live. |
 | You published something by mistake | Tell Claude: *"Undo the last change to my website."* It'll make a preview of the undo, and you approve it the same way. |
-| The website looks broken and you need it fixed **right now** | Go to [app.netlify.com](https://app.netlify.com) → your project → **Deploys** → click a deploy from **before** the problem → **Publish deploy**. Your site goes back to that version instantly. Then text your website helper. |
+| The website looks broken and you need it fixed **right now** | Go to [app.netlify.com](https://app.netlify.com) → your project → **Deploys** → click a deploy from **before** the problem → **Publish deploy**. Your site goes back to that version instantly. ⚠️ This **pauses automatic publishing**. Once the problem is fixed, go to **Deploys** and click **Start auto publishing**, or new changes won't go live. Then text your website helper. |
 | Claude seems confused or asks something technical | Say *"I'm not technical, can you explain that simply?"* If you're still unsure, text your website helper. |
 | You don't see a preview link | Don't merge. Text your website helper. |
 
