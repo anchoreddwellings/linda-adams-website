@@ -71,6 +71,7 @@
   .hero .ph { aspect-ratio: 16/8; min-height: 420px; max-height: 78vh; width: 100%; }
   .hero .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
   .hero .slide.on { opacity: 1; }
+  .hero .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .hero .overlay { position: absolute; inset: auto 0 0 0; padding: var(--pad); padding-top: 14%; background: linear-gradient(rgba(43,41,38,0), rgba(43,41,38,.5) 60%); color: #FBF8F3; }
   .hero .overlay h1 { max-width: 14ch; }
   .dots { display: flex; gap: 8px; margin-top: 20px; }
@@ -223,11 +224,15 @@ const card = p => `
 
 const views = {
   home() {
-    const slides = ["room", "sofa", "sideboard"];
+    const slides = [
+      ["/assets/cousins-island-photoshoot.jpg", "Living room with two round armchairs facing open doors to a stone patio and the water"],
+      ["/assets/cousins-island-speakeasy.jpg", "Deep green speakeasy with a pool table, copper tin ceiling, dartboard and bar stools"],
+      ["/assets/cousins-island-exterior.jpg", "Shingled house surrounded by autumn trees"],
+    ];
     return `
     <div class="hero">
       <div class="ph" style="--tone:${TONES[0]}">
-        ${slides.map((k, i) => `<div class="slide ${i === 0 ? "on" : ""}">${ph(k, TONES[[0, 2, 4][i]], "", "", "position:absolute;inset:0")}</div>`).join("")}
+        ${slides.map(([src, alt], i) => `<div class="slide ${i === 0 ? "on" : ""}"><img src="${src}" alt="${alt}"></div>`).join("")}
       </div>
       <div class="overlay">
         <p class="eyebrow" style="color:rgba(251,248,243,.8)">Anchored Dwellings · Furniture by Linda Adams</p>
