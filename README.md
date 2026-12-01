@@ -14,7 +14,7 @@ Hi Mom! This is your guide to updating **anchoreddwellings.com** yourself. You'l
 | 🌐 **Your website** | [anchoreddwellings.com](https://anchoreddwellings.com) |
 | 💬 **Where you make changes** | [claude.ai/code](https://claude.ai/code) |
 | 🕵️ **Your full site, in progress** (hidden from Google; only people with this link can see it) | [anchoreddwellings.com/preview-ad7k2](https://anchoreddwellings.com/preview-ad7k2/) |
-| 📦 **Your website files** (this page) | GitHub, *linda-adams-website* |
+| 📦 **Your website files** (this page) | [github.com/anchoreddwellings/linda-adams-website](https://github.com/anchoreddwellings/linda-adams-website) |
 | 🚀 **Your web hosting** | [app.netlify.com](https://app.netlify.com) |
 
 ---
@@ -117,10 +117,10 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 <details>
 <summary><b>🔧 One-time setup (your website helper will do this with you)</b></summary>
 
-1. Create accounts: **GitHub** (free), **Netlify** (free; choose "Sign up with GitHub"), and **Claude Pro**.
-2. Your website helper adds you to the website's GitHub as a collaborator, so your Claude can make changes.
-3. Netlify is connected to GitHub so approved changes publish automatically. The publish folder is already set in this repo, so the build settings can be left empty.
-4. In Netlify, turn **off** the "Powered by Netlify" badge: *Project configuration → General*.
+1. ✅ Accounts created: **GitHub** (*anchoreddwellings*), **Netlify** (*Linda Adams's team*), and **Claude Pro**.
+2. ✅ The website files (GitHub) and the hosting (Netlify) are in **your** accounts.
+3. Connect Netlify to GitHub so approved changes publish automatically: Netlify → **linda-adams-prototype** → *Project configuration → Build & deploy → Link repository* → GitHub → **linda-adams-website**. Branch `main`; publish directory `site`; leave everything else empty.
+4. ✅ "Powered by Netlify" badge is off, and the site is public (no Netlify login needed).
 5. In Claude, go to [claude.ai/code](https://claude.ai/code), connect your GitHub account, and choose **linda-adams-website**.
 6. Do a practice change together, check the preview, and merge it.
 
