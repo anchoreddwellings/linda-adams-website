@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/menu.css">
 <style>
   :root {
     --bg: #FEFDF7;
@@ -52,24 +53,6 @@
     text-align: center; font-style: italic; color: var(--taupe);
     font-size: clamp(18px, 2.4vw, 26px); padding-top: 40px; animation: rise 1s .3s ease both;
   }
-  .project { width: 100%; max-width: 980px; margin: 0 auto 24px; text-align: center; }
-  .project summary {
-    display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
-    font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
-    color: var(--navy); padding: 12px 20px; border: 1px solid var(--taupe); border-radius: 2px;
-  }
-  .project summary::-webkit-details-marker { display: none; }
-  .project summary::after {
-    content: ""; width: 7px; height: 7px; border-right: 1.5px solid var(--taupe); border-bottom: 1.5px solid var(--taupe);
-    transform: translateY(-2px) rotate(45deg); transition: transform .2s;
-  }
-  .project[open] summary::after { transform: translateY(2px) rotate(-135deg); }
-  .project summary:hover, .project summary:focus-visible { background: rgba(169,146,124,.12); outline: none; }
-  .gallery { display: grid; gap: 36px; margin: 32px auto 16px; max-width: 760px; text-align: center; }
-  .gallery figure { margin: 0; }
-  .gallery img { width: 100%; height: auto; display: block; }
-  .gallery figcaption { font-style: italic; color: var(--taupe); font-size: clamp(18px, 2.2vw, 22px); margin-top: 12px; }
-  @media (max-width: 720px) { .project summary { font-size: 11px; letter-spacing: .16em; padding: 12px 16px; } }
   @media (max-width: 720px) {
     main { grid-template-columns: 1fr; align-content: center; text-align: center; gap: 28px; }
     .logo img { max-width: 230px; margin: 0 auto; }
@@ -80,23 +63,6 @@
 </style>
 </head>
 <body>
-  <details class="project">
-    <summary>Cousins Island Waterfront Property</summary>
-    <div class="gallery">
-      <figure>
-        <img src="/assets/cousins-island-photoshoot.jpg" alt="Living room with two round armchairs facing open doors to a stone patio and the water" width="1024" height="768" loading="lazy">
-        <figcaption>Working with the photographer on the photoshoot</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/cousins-island-speakeasy.jpg" alt="Deep green speakeasy with a pool table, copper tin ceiling, dartboard and bar stools" width="1024" height="768" loading="lazy">
-        <figcaption>Created a speakeasy</figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/cousins-island-exterior.jpg" alt="Shingled house surrounded by autumn trees" width="1024" height="768" loading="lazy">
-        <figcaption>Exterior of the house</figcaption>
-      </figure>
-    </div>
-  </details>
   <main>
     <div class="logo"><img src="/assets/anchored-dwellings-logo.png" alt="Anchored Dwellings" width="646" height="622"></div>
     <div class="rule" aria-hidden="true"></div>
@@ -111,5 +77,6 @@
     </div>
   </main>
   <footer>Saving your time, grounding your budget, elevating your space</footer>
+  <script src="/assets/menu.js"></script>
 </body>
 </html>
