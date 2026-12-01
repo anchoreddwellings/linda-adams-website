@@ -241,8 +241,7 @@ const views = {
         ${slides.map(([src, alt], i) => `<div class="slide ${i === 0 ? "on" : ""}"><img src="${src}" alt="${alt}"></div>`).join("")}
       </div>
       <div class="overlay">
-        <p class="eyebrow" style="color:rgba(251,248,243,.8)">Anchored Dwellings · Furniture by Linda Adams</p>
-        <h1>Pieces chosen to be lived with.</h1>
+        <h1>Elevating your space</h1>
         <div class="dots">${slides.map((_, i) => `<button aria-label="Slide ${i + 1}" data-dot="${i}" class="${i === 0 ? "on" : ""}"></button>`).join("")}</div>
       </div>
     </div>
