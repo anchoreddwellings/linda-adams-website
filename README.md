@@ -80,9 +80,9 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 |---|---|
 | The preview looks wrong | Tell Claude what's off, or say *"Cancel that change."* Nothing went live. |
 | You published something by mistake | Tell Claude: *"Undo the last change to my website."* It'll make a preview of the undo, and you approve it the same way. |
-| The website looks broken and you need it fixed **right now** | Go to [app.netlify.com](https://app.netlify.com) → your project → **Deploys** → click a deploy from **before** the problem → **Publish deploy**. Your site goes back to that version instantly. Then text Maddy. |
-| Claude seems confused or asks something technical | Say *"I'm not technical, can you explain that simply?"* If you're still unsure, text Maddy. |
-| You don't see a preview link | Don't merge. Text Maddy. |
+| The website looks broken and you need it fixed **right now** | Go to [app.netlify.com](https://app.netlify.com) → your project → **Deploys** → click a deploy from **before** the problem → **Publish deploy**. Your site goes back to that version instantly. Then text your website helper. |
+| Claude seems confused or asks something technical | Say *"I'm not technical, can you explain that simply?"* If you're still unsure, text your website helper. |
+| You don't see a preview link | Don't merge. Text your website helper. |
 
 > [!IMPORTANT]
 > You can't permanently break anything. Every version of your website is saved and can be brought back.
@@ -93,7 +93,7 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 
 - **Always** check the preview on your phone before approving. Most visitors will see your site on a phone.
 - **One change at a time** is easiest to check.
-- **Big design changes** (new pages, new colors, rearranging the layout): talk to Maddy first.
+- **Big design changes** (new pages, new colors, rearranging the layout): talk to your website helper first.
 - **Never** type a password into Claude or onto the website.
 - Only put **business** contact info on the site. Never your home address.
 
@@ -110,15 +110,15 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 | **Google Workspace** | Your **Linda@anchoreddwellings.com** email | Your Google plan |
 
 > [!WARNING]
-> Don't change anything in **Network Solutions → DNS settings**. Those settings connect your domain to your website *and* your email. If anything there needs changing, ask Maddy.
+> Don't change anything in **Network Solutions → DNS settings**. Those settings connect your domain to your website *and* your email. If anything there needs changing, ask your website helper.
 
 ---
 
 <details>
-<summary><b>🔧 One-time setup (Maddy will do this with you)</b></summary>
+<summary><b>🔧 One-time setup (your website helper will do this with you)</b></summary>
 
 1. Create accounts: **GitHub** (free), **Netlify** (free; choose "Sign up with GitHub"), and **Claude Pro**.
-2. Maddy transfers the website files (GitHub) and the hosting (Netlify) into your accounts.
+2. Your website helper adds you to the website's GitHub as a collaborator, so your Claude can make changes.
 3. Netlify is connected to GitHub so approved changes publish automatically. The publish folder is already set in this repo, so the build settings can be left empty.
 4. In Netlify, turn **off** the "Powered by Netlify" badge: *Project configuration → General*.
 5. In Claude, go to [claude.ai/code](https://claude.ai/code), connect your GitHub account, and choose **linda-adams-website**.
@@ -128,4 +128,4 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 
 ---
 
-<p align="center"><i>Saving your time, grounding your budget, elevating your space.</i><br>Questions? Text Maddy. 💙</p>
+<p align="center"><i>Saving your time, grounding your budget, elevating your space.</i><br>Questions? Text your website helper. 💙</p>

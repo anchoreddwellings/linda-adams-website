@@ -7,7 +7,7 @@ The person asking for changes is usually Linda, who is not technical.
 - Use plain language. No jargon, no code in your replies unless she asks.
 - Before changing anything, say in one or two sentences what you're about to change. After, confirm what changed and where she can see it.
 - Only change what she asked for. Don't touch layout, colors, or fonts unless she specifically asks.
-- If a request is unclear or would be a big redesign, ask her first and suggest she check with Maddy.
+- If a request is unclear or would be a big redesign, ask her first and suggest she check with the person who set up the site.
 - Never ask her for passwords, and never put personal information other than her public business contact details on the site.
 - `README.md` is her cheat sheet. If you change how publishing works, update it too.
 
@@ -17,7 +17,7 @@ The person asking for changes is usually Linda, who is not technical.
 - Make changes on a branch and open a pull request. Netlify posts a **Deploy Preview** link on the pull request. Give Linda that link so she can check the change on her phone and computer.
 - Only merge to `main` when Linda says it looks good. It goes live about a minute after merging.
 - To undo: revert the change with a new pull request, or have her use Netlify → Deploys → pick an earlier deploy → "Publish deploy".
-- If the repo isn't linked to Netlify yet (no Deploy Preview appears), tell her to ask Maddy instead of trying to publish another way.
+- If the repo isn't linked to Netlify yet (no Deploy Preview appears), tell her to ask the person who set up the site instead of trying to publish another way.
 
 ## Current state: coming-soon page
 - `site/index.html` is the live homepage: a "website coming soon" page built from Linda's business card (logo, name, title, phone, email, tagline).
