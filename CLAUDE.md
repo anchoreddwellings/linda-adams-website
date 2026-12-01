@@ -1,32 +1,45 @@
-# Anchored Dwellings — Furniture Website
+# Anchored Dwellings — Website
 
-Portfolio site for Anchored Dwellings, the furniture business of Linda Adams (furniture specialist). Visitors browse pieces and send inquiries; there is no online checkout.
+Website for Anchored Dwellings, the interior design business of Linda Gailius Adams (Interior Design Specialist). Live at https://anchoreddwellings.com.
 
-The person asking for changes is likely Linda, who is not technical. Keep explanations plain, confirm what changed, and avoid touching layout or styling unless she asks for it.
+## Who you're working with
+The person asking for changes is usually Linda, who is not technical.
+- Use plain language. No jargon, no code in your replies unless she asks.
+- Before changing anything, say in one or two sentences what you're about to change. After, confirm what changed and where she can see it.
+- Only change what she asked for. Don't touch layout, colors, or fonts unless she specifically asks.
+- If a request is unclear or would be a big redesign, ask her first and suggest she check with Maddy.
+- Never ask her for passwords, and never put personal information other than her public business contact details on the site.
+- `README.md` is her cheat sheet. If you change how publishing works, update it too.
+
+## How publishing works
+- Netlify publishes the `site/` folder (see `netlify.toml`). Everything outside `site/` (this file, `README.md`) is never public.
+- The Netlify project is linked to this GitHub repo: **whatever is on the `main` branch is live.** Do not run `netlify deploy`.
+- Make changes on a branch and open a pull request. Netlify posts a **Deploy Preview** link on the pull request. Give Linda that link so she can check the change on her phone and computer.
+- Only merge to `main` when Linda says it looks good. It goes live about a minute after merging.
+- To undo: revert the change with a new pull request, or have her use Netlify → Deploys → pick an earlier deploy → "Publish deploy".
+- If the repo isn't linked to Netlify yet (no Deploy Preview appears), tell her to ask Maddy instead of trying to publish another way.
 
 ## Current state: coming-soon page
-- `index.html` (the live homepage at anchoreddwellings.com) is a simple "website coming soon" page built from Linda's business card: logo, name, title, phone, email, tagline.
-- `assets/` holds the logo (transparent PNG cropped from the business card), favicon, and social preview image.
-- The full portfolio site is parked, unlinked, at `/preview-ad7k2/` (`preview-ad7k2/index.html`). It is blocked from search engines (meta noindex + `_headers`). When it's ready to launch, move it back to `index.html` and remove the noindex.
+- `site/index.html` is the live homepage: a "website coming soon" page built from Linda's business card (logo, name, title, phone, email, tagline).
+- `site/assets/` holds the logo (transparent PNG cropped from her business card), favicon, and social preview image.
+- The full portfolio site is parked, unlinked, at `/preview-ad7k2/` (`site/preview-ad7k2/index.html`). It's hidden from search engines (meta `noindex` and `site/_headers`). To launch it: move it to `site/index.html` (keep the coming-soon page's favicon and social-preview tags), remove the `noindex`, and delete the `_headers` rule.
 
-## Brand (from the business card)
-- Navy `#0B2A47`, taupe `#A9927C`, cream background `#FEFDF7`; EB Garamond (serif, italics in taupe) + Inter for small uppercase labels.
-- Name: Linda Gailius Adams, Interior Design Specialist. Phone (207) 650-1549. Email Linda@anchoreddwellings.com.
+## Brand (from her business card)
+- Navy `#0B2A47`, taupe `#A9927C`, cream background `#FEFDF7`.
+- EB Garamond (serif; italics in taupe) plus Inter for small uppercase labels.
+- Linda Gailius Adams, Interior Design Specialist. Phone (207) 650-1549. Email Linda@anchoreddwellings.com.
 - Tagline: "Saving your time, grounding your budget, elevating your space".
+- The full site's styling still uses the earlier beige palette and placeholder photos. Bring it in line with the brand above before launch.
 
-## Full site structure (preview-ad7k2/index.html)
-- Everything lives in one file (styles, content, and a small hash router).
+## Full site structure (`site/preview-ad7k2/index.html`)
+- One file: styles, content, and a small hash router.
 - Content is plain data near the top of the `<script>`:
-  - `PIECES` — furniture pieces. Fields: `id` (lowercase-with-dashes, unique), `name`, `cat` (category), `kind` (placeholder drawing), `materials`, `dims`, `origin`, `status` (`"Available"`, `"Sold"`, or `"On hold"`).
-  - `PROJECTS` — Selected Work entries.
-  - `QUOTES` — testimonials as `[quote, name]`.
+  - `PIECES`: furniture pieces. Fields: `id` (lowercase-with-dashes, unique), `name`, `cat` (category), `kind` (placeholder drawing), `materials`, `dims`, `origin`, `status` (`"Available"`, `"Sold"`, or `"On hold"`).
+  - `PROJECTS`: Selected Work entries.
+  - `QUOTES`: testimonials as `[quote, name]`.
 - Page text (home intro, About bio, Contact details) is inside the `views` functions and the footer.
+- Photos she sends go in `site/assets/` with simple lowercase-dash names (e.g. `walnut-sideboard-1.jpg`). Resize large photos to about 2000px on the long side.
 
 ## Common requests
-- "Add a piece" → add an entry to `PIECES`.
-- "Mark X as sold" → change that entry's `status`.
-- "Remove a piece" → delete its entry.
-
-## Publishing
-Deploy with: `npx netlify-cli deploy --prod --dir .`
-Live site: https://anchoreddwellings.com (Netlify project: linda-adams-prototype)
+- Change contact info or tagline → edit `site/index.html` (and the full site's footer/contact page if it applies).
+- "Add a piece" → add an entry to `PIECES`. "Mark X as sold" → change its `status`. "Remove a piece" → delete its entry.

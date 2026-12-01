@@ -1,0 +1,5 @@
+# Netlify settings: only the site/ folder is published.
+# Notes like CLAUDE.md and README.md stay private to the repo.
+[build]
+  publish = "site"
+  command = ""
