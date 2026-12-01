@@ -12,7 +12,7 @@ Hi Mom! This is your guide to updating **anchoreddwellings.com** yourself. You'l
 | What | Where |
 |---|---|
 | 🌐 **Your website** | [anchoreddwellings.com](https://anchoreddwellings.com) |
-| 💬 **Where you make changes** | [claude.ai/code](https://claude.ai/code) |
+| 💬 **Where you make changes** | The **Claude desktop app** → **Code** tab |
 | 🕵️ **Your full site, in progress** (hidden from Google; only people with this link can see it) | [anchoreddwellings.com/preview-ad7k2](https://anchoreddwellings.com/preview-ad7k2/) |
 | 📦 **Your website files** (this page) | [github.com/anchoreddwellings/linda-adams-website](https://github.com/anchoreddwellings/linda-adams-website) |
 | 🚀 **Your web hosting** | [app.netlify.com](https://app.netlify.com) |
@@ -21,8 +21,19 @@ Hi Mom! This is your guide to updating **anchoreddwellings.com** yourself. You'l
 
 ## ✏️ How to change your website (4 steps)
 
-### 1. Open Claude
-Go to **[claude.ai/code](https://claude.ai/code)** and choose **linda-adams-website**.
+### 1. Open Claude and start a session
+Open the **Claude desktop app** and click the **Code** tab, then start a new session with these settings:
+
+| Setting | Choose |
+|---|---|
+| **Where it runs** | ☁️ **Cloud** (not a folder on your computer) |
+| **Mode** | **Auto** |
+| **Repository** | **anchoreddwellings / linda-adams-website** |
+| **Branch** | **main** |
+| **Model** | **Opus 5.5** |
+
+> [!TIP]
+> Always pick **Cloud**. You never need to download anything to your computer.
 
 ### 2. Say what you want, in plain words
 Type it like you'd text it to someone. For example:
@@ -121,7 +132,7 @@ Your website updates in **about a minute**. Refresh [anchoreddwellings.com](http
 2. ✅ The website files (GitHub) and the hosting (Netlify) are in **your** accounts.
 3. Connect Netlify to GitHub so approved changes publish automatically: Netlify → **linda-adams-prototype** → *Project configuration → Build & deploy → Link repository* → GitHub → **linda-adams-website**. Branch `main`; publish directory `site`; leave everything else empty.
 4. ✅ "Powered by Netlify" badge is off, and the site is public (no Netlify login needed).
-5. In Claude, go to [claude.ai/code](https://claude.ai/code), connect your GitHub account, and choose **linda-adams-website**.
+5. ✅ Claude is connected to your GitHub. In the **Claude desktop app → Code**, start a **Cloud** session (Auto mode, **anchoreddwellings / linda-adams-website**, branch **main**, **Opus 5.5**).
 6. Do a practice change together, check the preview, and merge it.
 
 </details>
