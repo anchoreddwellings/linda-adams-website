@@ -23,7 +23,7 @@ The person asking for changes is usually Linda, who is not technical.
 - `site/index.html` is the live homepage: a "website coming soon" page built from Linda's business card (logo, name, title, phone, email, tagline).
 - Site menu: a three-line icon in the top right of every public page. Its items are listed at the top of `site/assets/menu.js` (styles in `site/assets/menu.css`). To add a page to the menu, add it there.
   - **Current Projects** (opens a sub-list) → Cousins Island Waterfront Property: `site/projects/cousins-island/index.html` (photos `site/assets/cousins-island-*.jpg`, each with a caption).
-  - **About**: `site/about/index.html`. The bio is still a placeholder ("Bio coming soon."); replace it when Linda sends hers.
+  - **About**: `site/about/index.html`, with her portrait `site/assets/linda-gailius-adams.jpg` (also used on the full-site preview About page). The bio is still a placeholder ("Bio coming soon."); replace it when Linda sends hers.
   - Inner pages share `site/assets/page.css`. The homepage keeps its own styles and should look the same as before, apart from the menu icon.
   - New project: copy `site/projects/cousins-island/`, change the title, photos and captions, then add it under Current Projects in `menu.js`.
 - `site/assets/` holds the logo (transparent PNG cropped from her business card), favicon, and social preview image.
